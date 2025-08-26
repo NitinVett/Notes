@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun HomeScreen(modifier: Modifier, list: List<String>) {
+fun HomeScreen(modifier: Modifier, list: List<String>, onNavigateToNote: (String) -> Unit) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -58,102 +58,70 @@ fun HomeScreen(modifier: Modifier, list: List<String>) {
                     .padding(vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                NoteCard(modifier = Modifier.weight(0.5F),
+                    gradientColor1 = Color(0xFFF093FB),
+                    gradientColor2 = Color(0xFF764BA2),
+                    title = notes[0],
+                    onClick = { onNavigateToNote(notes[0]) }
+                )
 
-                Card(
-                    onClick = {},
-                    modifier = Modifier
-                        .weight(0.5f)
-                        .fillMaxHeight()
-                        .shadow(
-                            elevation = 8.dp,
-                            shape = RoundedCornerShape(20.dp),
-                            ambientColor = Color.Black.copy(alpha = 0.1f)
-                        ),
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = Color.White
-                    ),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                    border = BorderStroke(2.dp,Color(0xFF764BA2))
-
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                brush = Brush.linearGradient(
-                                    colors = listOf(
-                                        Color(0xFF667EEA),
-                                        Color(0xFF764BA2)
-                                    )
-                                )
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = notes[0],
-                            color = Color.White,
-                            style = MaterialTheme.typography.bodyLarge.copy(
-                                fontWeight = FontWeight.Medium,
-                                fontSize = 16.sp
-                            ),
-                            textAlign = TextAlign.Center,
-                            maxLines = 3,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(16.dp)
-                        )
-                    }
-                }
 
 
                 if (notes.size > 1) {
-                    Card(
-                        onClick = {},
-                        modifier = Modifier
-                            .weight(0.5f)
-                            .fillMaxHeight()
-                            .shadow(
-                                elevation = 8.dp,
-                                shape = RoundedCornerShape(20.dp),
-                                ambientColor = Color.Black.copy(alpha = 0.1f)
-                            ),
-                        shape = RoundedCornerShape(20.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = Color.White
-                        ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                        border = BorderStroke(2.dp,Color(0xFFF5576C))
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(
-                                    brush = Brush.linearGradient(
-                                        colors = listOf(
-                                            Color(0xFFF093FB),
-                                            Color(0xFFF5576C)
-                                        )
-                                    )
-                                )
-                        ) {
-                            Text(
-                                text = notes[1],
-                                color = Color.White,
-                                style = MaterialTheme.typography.bodyLarge.copy(
-                                    fontWeight = FontWeight.Medium,
-                                    fontSize = 16.sp
-                                ),
-                                textAlign = TextAlign.Center,
-                                maxLines = 3,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier
-                                    .align(Alignment.Center)
-                                    .padding(16.dp)
-                            )
-                        }
+                    NoteCard(
+                        modifier = Modifier.weight(0.5F),
+                        gradientColor1 = Color(0xFF36D1DC),
+                        gradientColor2 = Color(0xFF5B86E5),
+                        title = notes[1],
+                        onClick = { onNavigateToNote(notes[0]) }
+                    )
+
                     }
                 }
             }
+        }
+    }
+
+
+@Composable
+fun NoteCard(modifier: Modifier, gradientColor1:Color, gradientColor2:Color,title:String, onClick: () -> Unit){
+    Card(
+        onClick = onClick,
+        modifier = modifier
+            .fillMaxHeight()
+            .shadow(
+                elevation = 8.dp,
+                shape = RoundedCornerShape(20.dp),
+            ),
+        shape = RoundedCornerShape(20.dp),
+        border = BorderStroke(2.dp,gradientColor2)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            gradientColor1,
+                            gradientColor2
+                        )
+                    )
+                )
+        ) {
+            Text(
+                text = title,
+                color = Color.White,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontWeight = FontWeight.Medium,
+                    fontSize = 16.sp
+                ),
+                textAlign = TextAlign.Center,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(16.dp)
+            )
         }
     }
 }
