@@ -31,11 +31,12 @@ import androidx.navigation.compose.rememberNavController
 import kotlinx.serialization.Serializable
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import androidx.room.Room
+
 @Serializable
 object Home
 
-@Serializable
-data class Note(val noteTitle:String)
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,6 +45,11 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val navController = rememberNavController()
+            val db = Room.databaseBuilder(
+                applicationContext,
+                AppDatabase::class.java, "note-database"
+            ).build()
+            val noteDao = db.NoteDao()
 
             SimpleAPITheme(darkTheme = true) {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -51,11 +57,11 @@ class MainActivity : ComponentActivity() {
                     NavHost(navController = navController, startDestination = Home) {
                         composable<Note> { backStackEntry ->
                             val note:Note = backStackEntry.toRoute()
-                            NoteScreen(Modifier.padding(innerPadding),note.noteTitle)
+                            NoteScreen(Modifier.padding(innerPadding),note.title?:"Note")
                         }
                         composable<Home> { HomeScreen( modifier = Modifier.padding(innerPadding),
                             list = listOf("a","b","c","d","c"),
-                            onNavigateToNote =  {noteTitle:String  -> navController.navigate(route = Note(noteTitle))}
+                            onNavigateToNote =  {noteTitle:String  -> navController.navigate(route = Note(uid = 1,noteTitle,"ab"))}
                         )
                         }
 

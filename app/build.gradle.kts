@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     kotlin("plugin.serialization") version "2.0.21"
+    id("com.google.devtools.ksp")
 
 }
 
@@ -42,7 +43,7 @@ android {
 }
 
 dependencies {
-    
+    val room_version = "2.7.2"
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -58,25 +59,27 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+
+    //NAVIGATION
     implementation(libs.androidx.navigation.compose.v280alpha08)
     implementation(libs.kotlinx.serialization.json.v163)
     implementation(libs.navigation.compose)
 
 
-    // Jetpack Compose integration
-    implementation(libs.navigation.compose)
 
-    // Views/Fragments integration
-    implementation(libs.androidx.navigation.fragment)
-    implementation(libs.androidx.navigation.ui)
 
-    // Feature module support for Fragments
-    implementation(libs.androidx.navigation.dynamic.features.fragment)
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
 
-    // Testing Navigation
-    androidTestImplementation(libs.androidx.navigation.testing)
+    // If this project only uses Java source, use the Java annotationProcessor
+    // No additional plugins are necessary
+    annotationProcessor(libs.androidx.room.compiler)
 
-    // JSON serialization library, works with the Kotlin serialization plugin
-    implementation(libs.kotlinx.serialization.json.v173)
+    // optional - Kotlin Extensions and Coroutines support for Room
+    implementation(libs.androidx.room.ktx)
+
+
+
+
 
 }
